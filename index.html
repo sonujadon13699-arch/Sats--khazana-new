@@ -3,118 +3,186 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sats Khazana</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sats Khazana Gaming</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;background:#090d16;color:white;
-font-family:Arial,sans-serif;
+ margin:0;background:#080b16;color:white;
+ font-family:Arial,sans-serif;
 }
 header{
-padding:25px 15px;text-align:center;
-color:#f5c542;font-size:27px;font-weight:bold;
-border-bottom:1px solid #35302a;
+ text-align:center;padding:23px;
+ font-size:25px;font-weight:bold;
+ color:#00f5ff;
+ text-shadow:0 0 15px #00f5ff;
+ border-bottom:1px solid #263047;
 }
-.container{padding:20px;max-width:500px;margin:auto}
+.container{max-width:480px;margin:auto;padding:16px}
 .card{
-background:#171d2b;border:1px solid #3c3422;
-border-radius:18px;padding:24px;margin:18px 0;
-text-align:center;
+ background:linear-gradient(145deg,#171d35,#101426);
+ border:1px solid #263c66;
+ border-radius:18px;padding:20px;
+ margin:16px 0;text-align:center;
+ box-shadow:0 0 15px #071e45;
 }
-.small{color:#aaa;font-size:14px}
-.balance{font-size:38px;color:#f5c542;margin:15px}
+.coin{font-size:65px;margin:10px}
+.balance{font-size:35px;color:#00f5ff}
+.muted{color:#9ba8c7;font-size:13px}
 button{
-border:0;border-radius:12px;padding:15px;
-font-weight:bold;font-size:16px;
-cursor:pointer;
+ border:0;border-radius:12px;padding:15px;
+ font-weight:bold;font-size:15px;
+ cursor:pointer;
 }
-.mine{background:#f5c542;color:#111;width:100%}
-.menu{display:flex;gap:10px;margin-top:15px}
-.menu button{background:#252d40;color:white;flex:1;font-size:13px}
-#message{color:#f5c542;margin-top:15px}
-footer{text-align:center;color:#777;padding:20px;font-size:12px}
+.primary{
+ width:100%;background:#00eaff;color:#06101b;
+ box-shadow:0 0 15px #00eaff;
+}
+.secondary{
+ background:#283858;color:white;
+ width:100%;margin-top:10px;
+}
+.stats{display:flex;gap:10px}
+.stats .card{flex:1;padding:14px}
+nav{
+ position:sticky;bottom:0;background:#10182a;
+ display:flex;justify-content:space-around;
+ padding:15px 5px;border-top:1px solid #263047;
+}
+nav button{background:none;color:#00eaff;padding:8px}
+#message{color:#00eaff;min-height:20px}
 </style>
 </head>
 <body>
-<header>🪙 SATS KHAZANA</header>
+
+<header>⚡ SATS KHAZANA</header>
 
 <div class="container">
+
 <div class="card">
-<p class="small">YOUR DEMO BALANCE</p>
-<div class="balance"><span id="balance">0</span> SATS</div>
-<p class="small">Welcome to your digital rewards dashboard</p>
+<div class="coin">🪙</div>
+<p class="muted">YOUR DEMO BALANCE</p>
+<div class="balance" id="balance">0 SATS</div>
+<p class="muted">Gaming Rewards Dashboard</p>
+</div>
+
+<div class="stats">
+<div class="card">
+<p class="muted">MINING SPEED</p>
+<h2 id="speed">1.0x</h2>
+</div>
+<div class="card">
+<p class="muted">AD BOOSTS</p>
+<h2 id="ads">0</h2>
+</div>
 </div>
 
 <div class="card">
-<h2>⛏️ Mining Center</h2>
-<p class="small">Earn demo points by starting a session</p>
-<button class="mine" id="mineBtn" onclick="startMining()">
+<h2>⚡ MINING CENTER</h2>
+<p class="muted">Demo mining session: 60 seconds</p>
+<button class="primary" id="mineBtn" onclick="startMining()">
 START MINING
 </button>
-<p id="message">Ready to start?</p>
+<p id="timer">Ready to start</p>
+<p id="message"></p>
 </div>
 
 <div class="card">
-<h3>📊 Account Overview</h3>
-<p>Total Demo Sessions: <b id="sessions">0</b></p>
-<p>Mining Status: <b id="status">Inactive</b></p>
+<h2>🚀 SPEED BOOST</h2>
+<p class="muted">Each completed demo ad adds 50% speed for 24 hours.</p>
+<button class="primary" onclick="watchAdDemo()">
+WATCH DEMO AD
+</button>
+<p id="boostMessage" class="muted">0 demo ads completed</p>
 </div>
 
-<div class="menu">
-<button onclick="showHistory()">📜 History</button>
-<button onclick="showRewards()">🎁 Rewards</button>
+<div class="card">
+<h2>🏆 PLAYER LEVEL</h2>
+<h1>LEVEL 1</h1>
+<p class="muted">Welcome to Sats Khazana</p>
 </div>
 
 <div class="card" id="details">
-<h3>Welcome!</h3>
-<p class="small">Your activity will appear here.</p>
+<h3>📜 ACTIVITY</h3>
+<p class="muted">Your demo activity will appear here.</p>
 </div>
 </div>
 
-<footer>SATS KHAZANA • DEMO VERSION</footer>
+<nav>
+<button onclick="home()">🏠 Home</button>
+<button onclick="history()">📜 History</button>
+<button onclick="rewards()">🎁 Rewards</button>
+<button onclick="profile()">👤 Profile</button>
+</nav>
 
 <script>
 let balance=0;
-let sessions=0;
-let active=false;
+let adCount=0;
+let mining=false;
+let endTime=0;
+let boostUntil=0;
+let historyList=[];
+
+function currentSpeed(){
+ return Date.now()<boostUntil ? 1+adCount*0.5 : 1;
+}
+
+function update(){
+ document.getElementById("balance").innerText=balance+" SATS";
+ document.getElementById("ads").innerText=adCount;
+ document.getElementById("speed").innerText=currentSpeed().toFixed(1)+"x";
+}
+
+function watchAdDemo(){
+ adCount++;
+ boostUntil=Date.now()+86400000;
+ update();
+ document.getElementById("boostMessage").innerText=
+ adCount+" demo ads | Boost "+currentSpeed()+"x | 24 hours";
+ historyList.push("Demo ad boost added");
+}
 
 function startMining(){
-if(active)return;
-active=true;
-sessions++;
-document.getElementById("sessions").innerText=sessions;
-document.getElementById("status").innerText="Active";
-document.getElementById("mineBtn").disabled=true;
-document.getElementById("mineBtn").innerText="MINING...";
-document.getElementById("message").innerText="Demo mining started!";
-
-let seconds=10;
-let timer=setInterval(()=>{
-seconds--;
-document.getElementById("message").innerText=
-"Demo session: "+seconds+" seconds remaining";
-if(seconds<=0){
-clearInterval(timer);
-balance+=10;
-active=false;
-document.getElementById("balance").innerText=balance;
-document.getElementById("status").innerText="Inactive";
-document.getElementById("mineBtn").disabled=false;
-document.getElementById("mineBtn").innerText="START MINING";
-document.getElementById("message").innerText="10 demo points added!";
-}
-},1000);
+ if(mining)return;
+ mining=true;
+ endTime=Date.now()+60000;
+ document.getElementById("mineBtn").disabled=true;
+ let timer=setInterval(()=>{
+ let left=Math.max(0,Math.ceil((endTime-Date.now())/1000));
+ document.getElementById("timer").innerText=
+ "Time remaining: "+left+" seconds";
+ if(left<=0){
+ clearInterval(timer);
+ let earned=Math.floor(10*currentSpeed());
+ balance+=earned;
+ historyList.push(earned+" demo SATS earned");
+ mining=false;
+ document.getElementById("mineBtn").disabled=false;
+ document.getElementById("timer").innerText="Session completed!";
+ document.getElementById("message").innerText=
+ "+"+earned+" demo SATS";
+ update();
+ }
+ },1000);
 }
 
-function showHistory(){
-document.getElementById("details").innerHTML=
-"<h3>📜 History</h3><p>Completed demo sessions: "+sessions+"</p><p>Total demo points: "+balance+"</p>";
+function home(){
+ document.getElementById("details").innerHTML=
+ "<h3>🏠 HOME</h3><p>Welcome to Sats Khazana!</p>";
 }
-function showRewards(){
-document.getElementById("details").innerHTML=
-"<h3>🎁 Rewards</h3><p>Demo rewards feature coming soon!</p>";
+function history(){
+ document.getElementById("details").innerHTML=
+ "<h3>📜 HISTORY</h3>"+(historyList.map(x=>"<p>"+x+"</p>").join("")||"No activity yet");
 }
+function rewards(){
+ document.getElementById("details").innerHTML=
+ "<h3>🎁 REWARDS</h3><p>Demo rewards coming soon!</p>";
+}
+function profile(){
+ document.getElementById("details").innerHTML=
+ "<h3>👤 PROFILE</h3><p>Guest Player</p><p>Demo Balance: "+balance+"</p>";
+}
+update();
 </script>
 </body>
 </html>
