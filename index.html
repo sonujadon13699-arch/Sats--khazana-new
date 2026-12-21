@@ -3,66 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sats Khazana - Mining Game</title>
+<title>Sats Khazana</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050817;color:white;font-family:Arial,sans-serif}
-header{height:65px;padding:18px;display:flex;justify-content:space-between;background:#080d20;border-bottom:1px solid #29456b}
-.logo{color:#55efff;font-weight:900;letter-spacing:1px}
-.balance{color:#ffd36a;font-weight:bold}
-.room{height:390px;position:relative;overflow:hidden;background:radial-gradient(ellipse,#34266d,#11142f 55%,#050817)}
-.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:37px 37px;opacity:.5}
-.info{position:absolute;top:20px;width:100%;text-align:center;color:#aab9ed;letter-spacing:3px;font-size:12px}
-.machine{position:absolute;top:65px;left:50%;width:245px;height:245px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
-.outer{position:absolute;width:240px;height:240px;border:5px solid #39dfff;border-radius:50%;box-shadow:0 0 20px #00dfff,inset 0 0 25px #00dfff;animation:spin 12s linear infinite}
-.outer:before{content:"";position:absolute;inset:15px;border:3px dashed #a35cff;border-radius:50%}
-.inner{position:absolute;width:180px;height:180px;border:9px solid #795bff;border-radius:50%;border-left-color:#36edff;box-shadow:0 0 30px #754dff;animation:reverse 7s linear infinite}
-.core{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:65px;background:radial-gradient(circle,#fff1a7,#e9a62e 40%,#6d3c00);color:#4b2700;box-shadow:0 0 30px #ffc64e,0 0 65px #ff9c32;animation:pulse 2s infinite;z-index:2}
-.floor{position:absolute;bottom:-115px;left:-40%;width:180%;height:220px;background:linear-gradient(#00dfff33 1px,transparent 1px),linear-gradient(90deg,#00dfff33 1px,transparent 1px);background-size:35px 35px;transform:rotateX(65deg)}
-.machine-name{position:absolute;bottom:12px;width:100%;text-align:center;color:#58efff;font-size:13px;letter-spacing:3px}
+body{margin:0;background:#050817;color:white;font-family:Arial}
+header{padding:18px;background:#080d20;display:flex;justify-content:space-between}
+.logo{color:#55efff;font-weight:bold}
+.balance{color:#ffd36a}
+.room{height:390px;position:relative;background:radial-gradient(ellipse,#34266d,#11142f 55%,#050817);overflow:hidden}
+.info{text-align:center;padding:20px;color:#aab9ed;letter-spacing:3px;font-size:12px}
+.machine{position:absolute;top:65px;left:50%;width:240px;height:240px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
+.outer{position:absolute;width:230px;height:230px;border:5px solid #39dfff;border-radius:50%;box-shadow:0 0 20px #00dfff;animation:spin 12s linear infinite}
+.inner{position:absolute;width:175px;height:175px;border:9px solid #795bff;border-radius:50%;border-left-color:#36edff;animation:reverse 7s linear infinite}
+.core{width:105px;height:105px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:65px;background:radial-gradient(circle,#fff1a7,#e9a62e 40%,#6d3c00);color:#4b2700;box-shadow:0 0 35px #ffc64e;animation:pulse 2s infinite;z-index:2}
+.name{position:absolute;bottom:12px;width:100%;text-align:center;color:#58efff;font-size:13px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes reverse{to{transform:rotate(-360deg)}}
-@keyframes pulse{50%{transform:scale(1.12);box-shadow:0 0 50px #ffc64e,0 0 100px #ff9c32}}
+@keyframes pulse{50%{transform:scale(1.12)}}
 .power{margin:15px;padding:17px;background:#111a35;border:1px solid #324a78;border-radius:15px}
 .line{display:flex;justify-content:space-between;font-size:13px}
-.bar{height:9px;background:#26314f;border-radius:20px;margin-top:10px;overflow:hidden}
-.fill{height:100%;width:25%;background:linear-gradient(90deg,#00dfff,#a05aff)}
 .actions{padding:0 15px}
-button{border:0;border-radius:12px;padding:16px;font-weight:bold;font-size:14px}
-.mine{width:100%;color:#061020;background:linear-gradient(90deg,#42efff,#a36aff)}
-.boost{width:100%;margin-top:10px;background:linear-gradient(90deg,#ffc34e,#ff8a39);color:#211000}
-.status{text-align:center;color:#56eaff;font-size:13px;min-height:35px;padding:12px}
+button{border:0;border-radius:12px;padding:16px;font-weight:bold;font-size:14px;width:100%;margin-bottom:10px}
+.ad{background:linear-gradient(90deg,#ffc34e,#ff8a39);color:#211000}
+.mine{background:linear-gradient(90deg,#42efff,#a36aff);color:#061020}
+button:disabled{opacity:.4}
+.status{text-align:center;color:#56eaff;font-size:13px;min-height:35px;padding:10px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#090f25;border-top:1px solid #29375c;padding:10px 2px}
-nav button{background:none;color:#aab9ed;font-size:11px;padding:7px}
-.screen{display:none;position:fixed;inset:65px 0 60px;z-index:3;background:#090e21;padding:22px;overflow:auto}
+nav button{background:none;color:#aab9ed;font-size:11px;padding:7px;margin:0;width:auto}
+.screen{display:none;position:fixed;inset:65px 0 60px;z-index:3;background:#090e21;padding:22px}
 .screen.active{display:block}
 .screen h2{color:#54eaff}
 .item{background:#17203a;padding:18px;border:1px solid #344a77;border-radius:15px;margin:15px 0}
 </style>
 </head>
 <body>
-<header><div class="logo">⚡ SATS KHAZANA</div><div class="balance" id="balance">0 SATS</div></header>
+<header><div class="logo">⚡ SATS KHAZANA</div><div class="balance" id="balance">0.00 SATS</div></header>
+
 <main id="home">
 <div class="room">
-<div class="stars"></div><div class="info">GALAXY MINING STATION</div>
+<div class="info">GALAXY MINING STATION</div>
 <div class="machine"><div class="outer"></div><div class="inner"></div><div class="core">₿</div></div>
-<div class="floor"></div><div class="machine-name">⚡ MINING REACTOR X-01 ⚡</div>
+<div class="name">⚡ MINING REACTOR X-01 ⚡</div>
 </div>
 <div class="power">
-<div class="line"><span>⚡ MINING POWER</span><strong id="speed">1.0x</strong></div>
-<div class="bar"><div class="fill" id="fill"></div></div>
-<div class="line" style="margin-top:12px"><span>🚀 AD BOOSTS</span><strong id="ads">0</strong></div>
+<div class="line"><span>⚡ MINING REWARD</span><strong>0.10 SATS</strong></div>
+<div class="line" style="margin-top:12px"><span>🎟 MINING TICKETS</span><strong id="tickets">0</strong></div>
 </div>
 <div class="actions">
-<button class="mine" id="mineBtn" onclick="mine()">⛏ START MINING</button>
-<button class="boost" onclick="boost()">▶ WATCH DEMO AD</button>
-<div class="status" id="status">SYSTEM READY | सिस्टम तैयार</div>
+<button class="ad" id="adBtn" onclick="watchAd()">▶ WATCH DEMO AD</button>
+<button class="mine" id="mineBtn" onclick="startMining()" disabled>⛏ START MINING</button>
+<div class="status" id="status">पहले Demo Ad देखें</div>
 </div>
 </main>
-<section class="screen" id="wallet"><h2>👛 MY WALLET</h2><div class="item"><p>DEMO BALANCE</p><h1 id="walletAmount">0 SATS</h1></div><p>यह केवल डेमो पॉइंट्स हैं, असली Bitcoin नहीं।</p></section>
-<section class="screen" id="rewards"><h2>🏆 REWARDS</h2><div class="item">🎁 Daily Rewards</div><div class="item">⭐ Player Level: 1</div><div class="item">💎 Coming Soon</div></section>
-<section class="screen" id="history"><h2>📜 HISTORY</h2><div class="item" id="historyItems">No activity yet</div></section>
-<section class="screen" id="profile"><h2>👤 PLAYER PROFILE</h2><div class="item"><h1>🎮 GUEST PLAYER</h1><p>Sats Khazana Explorer</p><p>Hindi + English</p></div></section>
+
+<section class="screen" id="wallet">
+<h2>👛 MY WALLET</h2>
+<div class="item"><p>DEMO BALANCE</p><h1 id="walletAmount">0.00 SATS</h1></div>
+<p>यह डेमो पॉइंट्स हैं, असली Bitcoin नहीं।</p>
+</section>
+<section class="screen" id="rewards">
+<h2>🏆 REWARDS</h2>
+<div class="item">हर Mining Complete पर 0.10 Demo SATS</div>
+</section>
+<section class="screen" id="history">
+<h2>📜 HISTORY</h2><div class="item" id="historyItems">No activity yet</div>
+</section>
+<section class="screen" id="profile">
+<h2>👤 PLAYER PROFILE</h2><div class="item">🎮 GUEST PLAYER<br>Hindi + English</div>
+</section>
+
 <nav>
 <button onclick="page('home')">🏠<br>HOME</button>
 <button onclick="page('wallet')">👛<br>WALLET</button>
@@ -70,40 +79,51 @@ nav button{background:none;color:#aab9ed;font-size:11px;padding:7px}
 <button onclick="page('history')">📜<br>HISTORY</button>
 <button onclick="page('profile')">👤<br>PROFILE</button>
 </nav>
+
 <script>
-let balance=0,ads=0,busy=false,boostEnd=0,records=[];
-function speed(){return Date.now()<boostEnd?1+ads*.5:1}
+let balance=0;
+let tickets=0;
+let busy=false;
+let records=[];
+
 function update(){
-document.getElementById("balance").innerText=balance+" SATS";
-document.getElementById("walletAmount").innerText=balance+" SATS";
-document.getElementById("speed").innerText=speed().toFixed(1)+"x";
-document.getElementById("ads").innerText=ads;
-document.getElementById("fill").style.width=Math.min(100,25+speed()*15)+"%";
+document.getElementById("balance").innerText=balance.toFixed(2)+" SATS";
+document.getElementById("walletAmount").innerText=balance.toFixed(2)+" SATS";
+document.getElementById("tickets").innerText=tickets;
+document.getElementById("mineBtn").disabled=tickets===0||busy;
+document.getElementById("adBtn").disabled=busy;
 }
-function boost(){
-ads++;boostEnd=Date.now()+86400000;
-records.unshift("Demo boost +50%");
-document.getElementById("status").innerText="DEMO BOOST ACTIVE: "+speed().toFixed(1)+"x";
-history();update();
+
+function watchAd(){
+if(busy)return;
+document.getElementById("status").innerText="Demo Ad Completed!";
+tickets++;
+records.unshift("1 Demo Mining Ticket Added");
+update();
 }
-function mine(){
-if(busy)return;busy=true;let seconds=10;
-document.getElementById("mineBtn").disabled=true;
-let t=setInterval(()=>{
+
+function startMining(){
+if(busy||tickets<1)return;
+tickets--;
+busy=true;
+update();
+let seconds=30;
+document.getElementById("status").innerText="MINING STARTED";
+let timer=setInterval(()=>{
 seconds--;
 document.getElementById("status").innerText="MINING: "+seconds+" SEC";
 if(seconds<=0){
-clearInterval(t);let earned=Math.floor(10*speed());balance+=earned;
-records.unshift("+"+earned+" demo SATS");busy=false;
-document.getElementById("mineBtn").disabled=false;
-document.getElementById("status").innerText="COMPLETE! +"+earned+" DEMO SATS";
-history();update();
+clearInterval(timer);
+balance=Math.round((balance+0.10)*100)/100;
+records.unshift("+0.10 Demo SATS");
+busy=false;
+document.getElementById("status").innerText="COMPLETE! +0.10 DEMO SATS";
+document.getElementById("historyItems").innerHTML=records.map(x=>"<p>"+x+"</p>").join("");
+update();
 }
 },1000);
 }
-function history(){
-document.getElementById("historyItems").innerHTML=records.length?records.map(x=>"<p>"+x+"</p>").join(""):"No activity yet";
-}
+
 function page(id){
 document.getElementById("home").style.display=id==="home"?"block":"none";
 document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
